@@ -1,0 +1,135 @@
+{
+  "schema": "cloth-batch/1",
+  "batch_id": "BATCH-EDGE-001",
+  "description": "接边/嵌套/完全重合/跨负坐标/空行/镜像/接近32位边界/坏布隔离",
+  "fabrics": [
+    {
+      "fabric_id": "F01-ADJ-EDGE",
+      "revision": 1,
+      "note": "同线接边 [0,5)+[5,12) 必须恰为12点；跨层重叠不重复计",
+      "layers": [
+        {"layer_id": "L0", "segments": [
+          {"y": 0, "x0": 0, "x1": 5},
+          {"y": 0, "x0": 5, "x1": 12},
+          {"y": 3, "x0": 100, "x1": 103}
+        ]},
+        {"layer_id": "L1", "segments": [
+          {"y": 0, "x0": 2, "x1": 7}
+        ]}
+      ]
+    },
+    {
+      "fabric_id": "F02-NEST",
+      "revision": 1,
+      "note": "嵌套 + 完全重合：四层并集仍是外层 [0,100)",
+      "layers": [
+        {"layer_id": "L0", "segments": [{"y": 1, "x0": 0, "x1": 100}]},
+        {"layer_id": "L1", "segments": [{"y": 1, "x0": 20, "x1": 30}]},
+        {"layer_id": "L2", "segments": [{"y": 1, "x0": 25, "x1": 28}]},
+        {"layer_id": "L3", "segments": [{"y": 1, "x0": 0, "x1": 100}]}
+      ]
+    },
+    {
+      "fabric_id": "F03-NEG-CROSS",
+      "revision": 1,
+      "note": "跨负坐标与跨越零点；y=-4 是另一条扫描线",
+      "layers": [
+        {"layer_id": "L0", "segments": [
+          {"y": 2, "x0": -10, "x1": -2},
+          {"y": 2, "x0": -5, "x1": 3},
+          {"y": -4, "x0": -100, "x1": -99}
+        ]},
+        {"layer_id": "L1", "segments": [
+          {"y": 2, "x0": 0, "x1": 7}
+        ]},
+        {"layer_id": "L2", "segments": [
+          {"y": 2, "x0": -3, "x1": 3}
+        ]}
+      ]
+    },
+    {
+      "fabric_id": "F04-EMPTY-ROWS",
+      "revision": 1,
+      "note": "只有 y=0 与 y=100 两行有墨，中间空行；状态不得带到下一张镜像布",
+      "layers": [
+        {"layer_id": "L0", "segments": [
+          {"y": 0, "x0": 0, "x1": 4},
+          {"y": 100, "x0": 10, "x1": 20}
+        ]},
+        {"layer_id": "L1", "segments": [
+          {"y": 0, "x0": 1, "x1": 3},
+          {"y": 100, "x0": 12, "x1": 18}
+        ]}
+      ]
+    },
+    {
+      "fabric_id": "F05-MIRROR",
+      "revision": 1,
+      "note": "按列镜像 W=1000：[a,b) -> [W-b,W-a)；含镜像嵌套",
+      "mirror_width": 1000,
+      "layers": [
+        {"layer_id": "L0", "segments": [
+          {"y": 0, "x0": 800, "x1": 900},
+          {"y": 0, "x0": 650, "x1": 700}
+        ]},
+        {"layer_id": "L1", "segments": [
+          {"y": 5, "x0": 100, "x1": 990},
+          {"y": 5, "x0": 400, "x1": 600}
+        ]},
+        {"layer_id": "L2", "segments": [
+          {"y": 0, "x0": 850, "x1": 860}
+        ]}
+      ]
+    },
+    {
+      "fabric_id": "F06-BOUND32",
+      "revision": 1,
+      "note": "贴近 32 位有符号边界：段长 2^32-1，int32 求差会溢出",
+      "layers": [
+        {"layer_id": "L0", "segments": [
+          {"y": 7, "x0": -2147483648, "x1": 2147483647}
+        ]},
+        {"layer_id": "L1", "segments": [
+          {"y": 7, "x0": 2147483640, "x1": 2147483647}
+        ]},
+        {"layer_id": "L2", "segments": [
+          {"y": 7, "x0": -2147483648, "x1": -2147483640}
+        ]},
+        {"layer_id": "L3", "segments": [
+          {"y": 8, "x0": 2147483647, "x1": 2147483648}
+        ]}
+      ]
+    },
+    {
+      "fabric_id": "F07-REVERSED-BAD",
+      "revision": 1,
+      "note": "坏布：x0>x1 反向墨段，无法形成有效左闭右开段",
+      "layers": [
+        {"layer_id": "L0", "segments": [
+          {"y": 0, "x0": 10, "x1": 5},
+          {"y": 1, "x0": 0, "x1": 2}
+        ]}
+      ]
+    },
+    {
+      "fabric_id": "F08-TYPE-BAD",
+      "revision": 1,
+      "note": "坏布：坐标为字符串，不是整数扫描线坐标",
+      "layers": [
+        {"layer_id": "L0", "segments": [
+          {"y": 0, "x0": 1, "x1": "8"}
+        ]}
+      ]
+    },
+    {
+      "fabric_id": "F09-AFTER-BAD",
+      "revision": 1,
+      "note": "坏布之后的合法布，必须照常处理；紧凑 [y,x0,x1] 写法",
+      "layers": [
+        {"layer_id": "L0", "segments": [
+          [0, 2, 5]
+        ]}
+      ]
+    }
+  ]
+}

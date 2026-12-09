@@ -1,0 +1,173 @@
+{
+  "schema": "cloth-batch-receipt/1",
+  "batch_id": "BATCH-EDGE-001",
+  "input_sha256": "bdc20b4b1b9d6f508e5be04bf211d800ab4348704f0ffef999f11377df6f742c",
+  "output_sha256": "c5467f0e8807f45cf40e7c1c90704c1ce8bcefddfd6db12ef173673ff937ca95",
+  "grand_total": 4294968486,
+  "fabrics": [
+    {
+      "index": 0,
+      "fabric_id": "F01-ADJ-EDGE",
+      "revision": 1,
+      "ok": true,
+      "reason": null,
+      "layers": [
+        {
+          "layer_id": "L0",
+          "points": 15
+        },
+        {
+          "layer_id": "L1",
+          "points": 5
+        }
+      ],
+      "total": 15
+    },
+    {
+      "index": 1,
+      "fabric_id": "F02-NEST",
+      "revision": 1,
+      "ok": true,
+      "reason": null,
+      "layers": [
+        {
+          "layer_id": "L0",
+          "points": 100
+        },
+        {
+          "layer_id": "L1",
+          "points": 10
+        },
+        {
+          "layer_id": "L2",
+          "points": 3
+        },
+        {
+          "layer_id": "L3",
+          "points": 100
+        }
+      ],
+      "total": 100
+    },
+    {
+      "index": 2,
+      "fabric_id": "F03-NEG-CROSS",
+      "revision": 1,
+      "ok": true,
+      "reason": null,
+      "layers": [
+        {
+          "layer_id": "L0",
+          "points": 14
+        },
+        {
+          "layer_id": "L1",
+          "points": 7
+        },
+        {
+          "layer_id": "L2",
+          "points": 6
+        }
+      ],
+      "total": 18
+    },
+    {
+      "index": 3,
+      "fabric_id": "F04-EMPTY-ROWS",
+      "revision": 1,
+      "ok": true,
+      "reason": null,
+      "layers": [
+        {
+          "layer_id": "L0",
+          "points": 14
+        },
+        {
+          "layer_id": "L1",
+          "points": 8
+        }
+      ],
+      "total": 14
+    },
+    {
+      "index": 4,
+      "fabric_id": "F05-MIRROR",
+      "revision": 1,
+      "ok": true,
+      "reason": null,
+      "layers": [
+        {
+          "layer_id": "L0",
+          "points": 150
+        },
+        {
+          "layer_id": "L1",
+          "points": 890
+        },
+        {
+          "layer_id": "L2",
+          "points": 10
+        }
+      ],
+      "total": 1040
+    },
+    {
+      "index": 5,
+      "fabric_id": "F06-BOUND32",
+      "revision": 1,
+      "ok": true,
+      "reason": null,
+      "layers": [
+        {
+          "layer_id": "L0",
+          "points": 4294967295
+        },
+        {
+          "layer_id": "L1",
+          "points": 7
+        },
+        {
+          "layer_id": "L2",
+          "points": 8
+        },
+        {
+          "layer_id": "L3",
+          "points": 1
+        }
+      ],
+      "total": 4294967296
+    },
+    {
+      "index": 6,
+      "fabric_id": "F07-REVERSED-BAD",
+      "revision": 1,
+      "ok": false,
+      "reason": "reversed_interval: 布 F07-REVERSED-BAD 色层 L0(layers[0]) 第 0 条墨段 y=0 的 x0=10 必须严格小于 x1=5",
+      "layers": [],
+      "total": null
+    },
+    {
+      "index": 7,
+      "fabric_id": "F08-TYPE-BAD",
+      "revision": 1,
+      "ok": false,
+      "reason": "malformed_fabric: 需要整数，得到 str: '8'",
+      "layers": [],
+      "total": null
+    },
+    {
+      "index": 8,
+      "fabric_id": "F09-AFTER-BAD",
+      "revision": 1,
+      "ok": true,
+      "reason": null,
+      "layers": [
+        {
+          "layer_id": "L0",
+          "points": 3
+        }
+      ],
+      "total": 3
+    }
+  ]
+}

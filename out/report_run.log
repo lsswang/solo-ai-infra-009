@@ -1,0 +1,30 @@
+
+批次 BATCH-EDGE-001  输入SHA256=bdc20b4b1b9d6f50…  输出SHA256=c5467f0e8807f45c…
+------------------------------------------------------------------------------
+ # fabric_id        rev 状态     色层覆盖点(L0..)                              合计  记账
+------------------------------------------------------------------------------
+ 0 F01-ADJ-EDGE       1 OK     [15,5]                                   15  settled Δ=15
+ 1 F02-NEST           1 OK     [100,10,3,100]                          100  settled Δ=100
+ 2 F03-NEG-CROSS      1 OK     [14,7,6]                                 18  settled Δ=18
+ 3 F04-EMPTY-ROWS     1 OK     [14,8]                                   14  settled Δ=14
+ 4 F05-MIRROR         1 OK     [150,890,10]                          1,040  settled Δ=1040
+ 5 F06-BOUND32        1 OK     [4294967295,7,8,1]            4,294,967,296  settled Δ=4294967296
+ 6 F07-REVERSED-BAD   1 ERROR  -                                         -  原因: reversed_interval: 布 F07-REVERSED-BAD 色层 L0(layers[0]) 第 0 条墨段 y=0 的 x0=10 必须严格小于 x1=5
+ 7 F08-TYPE-BAD       1 ERROR  -                                         -  原因: malformed_fabric: 需要整数，得到 str: '8'
+ 8 F09-AFTER-BAD      1 OK     [3]                                       3  settled Δ=3
+------------------------------------------------------------------------------
+全部合法布合计覆盖点：4,294,968,486
+
+回执数据: /workspace/out/sample_summary.json
+台账数据库: /workspace/out/sample_ledger.db（分录 7 条，回执 1 份）
+样例关键事实（接边/嵌套/重合/负坐标/空行/镜像/32位边界/坏布隔离）全部核对通过。
+基准报告: /workspace/out/bench_report.json
+基准 Markdown: /workspace/out/bench_report.md
+中位加速比 连续=15.769x 间隔=11.528x (阈值 6.0x, 达标=True)
+内存额外峰值 24.0 MiB (<=64: True)
+输出精确一致: True
+修订差额检查: True
+总体: PASS
+
+总报告已写入 /workspace/out/REPORT.md
+EXIT=0

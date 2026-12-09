@@ -1,0 +1,357 @@
+{
+  "title": "一次修订的实付差额与台账幂等/版本防护",
+  "workdir": "/workspace/out/revision",
+  "ledger_db": "/workspace/out/revision/ledger.db",
+  "expected": {
+    "F_B_v1_total": 25,
+    "F_B_v2_total": 30,
+    "revision_delta_points": 5,
+    "F_B_final_balance": 30,
+    "F_B_final_revision": 2
+  },
+  "observed": {
+    "F_B_v1_total": 25,
+    "F_B_v2_total": 30,
+    "revision_delta_points": 5,
+    "F_B_adjust_posting": {
+      "fabric_id": "F-B",
+      "revision": 2,
+      "total": 30,
+      "outcome": "adjusted",
+      "delta": 5,
+      "balance_after": 30,
+      "reason": null
+    },
+    "F_B_stale_v0_posting": {
+      "fabric_id": "F-B",
+      "revision": 0,
+      "total": 25,
+      "outcome": "stale",
+      "delta": 0,
+      "balance_after": 30,
+      "reason": "当前已结算 revision=2，较早 revision=0 不能逆写"
+    },
+    "F_B_v1_redelivery_after_v2_posting": {
+      "fabric_id": "F-B",
+      "revision": 1,
+      "total": 25,
+      "outcome": "duplicate",
+      "delta": 0,
+      "balance_after": 30,
+      "reason": null
+    },
+    "F_B_conflict_posting": {
+      "fabric_id": "F-B",
+      "revision": 2,
+      "total": 31,
+      "outcome": "conflict",
+      "delta": 0,
+      "balance_after": 30,
+      "reason": "revision 2 已以不同内容指纹结算/送达，拒绝覆盖"
+    },
+    "F_B_final_balance": 30,
+    "F_B_final_revision": 2,
+    "F_B_ledger_entries": [
+      {
+        "id": 2,
+        "receipt_id": "R-REV-BATCH-V1-20261209164841-95342b42",
+        "batch_id": "REV-BATCH-V1",
+        "fabric_id": "F-B",
+        "revision": 1,
+        "kind": "settle",
+        "delta_points": 25,
+        "balance_points": 25,
+        "content_sha256": "fbecd1943063cced8552247921af19cb4fcd749f75c553fb1cfd481502fa2131",
+        "created_at": "2026-12-09T16:48:41.208311Z"
+      },
+      {
+        "id": 4,
+        "receipt_id": "R-REV-BATCH-V2-20261209164841-fae1affa",
+        "batch_id": "REV-BATCH-V2",
+        "fabric_id": "F-B",
+        "revision": 2,
+        "kind": "adjust",
+        "delta_points": 5,
+        "balance_points": 30,
+        "content_sha256": "43df519e3508032aed333a8df0dc0ad0a2ff27a50ee50888efd737360c7f9ed6",
+        "created_at": "2026-12-09T16:48:41.211004Z"
+      }
+    ]
+  },
+  "checks": {
+    "delta_matches_25_to_30": true,
+    "replay_v1_no_new_entries": true,
+    "only_FB_adjusted_in_v2": true,
+    "older_rev0_stale_rejected": true,
+    "v1_redelivery_after_v2_is_duplicate_no_rewrite": true,
+    "conflict_rev2_rejected": true,
+    "balance_not_rewritten": true
+  },
+  "steps": [
+    {
+      "step": "1-settle-v1",
+      "input_file": "batch_v1.json",
+      "batch_id": "REV-BATCH-V1",
+      "input_sha256": "fd09394ec67881729e327971014cf4717e08c174fbc24b285ee1f6bf06500ba6",
+      "output_sha256": "e7c67fe87679d787a883d363b5964eba5d5341c4aee7a984e0de5bc652057d67",
+      "grand_total": 40,
+      "postings": [
+        {
+          "fabric_id": "F-A",
+          "revision": 1,
+          "total": 9,
+          "outcome": "settled",
+          "delta": 9,
+          "balance_after": 9,
+          "reason": null
+        },
+        {
+          "fabric_id": "F-B",
+          "revision": 1,
+          "total": 25,
+          "outcome": "settled",
+          "delta": 25,
+          "balance_after": 25,
+          "reason": null
+        },
+        {
+          "fabric_id": "F-C",
+          "revision": 1,
+          "total": 6,
+          "outcome": "settled",
+          "delta": 6,
+          "balance_after": 6,
+          "reason": null
+        }
+      ],
+      "ledger_entry_count": 3,
+      "delivery_count": 3,
+      "balances": {
+        "F-A": 9,
+        "F-B": 25,
+        "F-C": 6
+      }
+    },
+    {
+      "step": "2-replay-v1-idempotent",
+      "input_file": "batch_v1.json",
+      "batch_id": "REV-BATCH-V1",
+      "input_sha256": "fd09394ec67881729e327971014cf4717e08c174fbc24b285ee1f6bf06500ba6",
+      "output_sha256": "e7c67fe87679d787a883d363b5964eba5d5341c4aee7a984e0de5bc652057d67",
+      "grand_total": 40,
+      "postings": [
+        {
+          "fabric_id": "F-A",
+          "revision": 1,
+          "total": 9,
+          "outcome": "duplicate",
+          "delta": 0,
+          "balance_after": 9,
+          "reason": null
+        },
+        {
+          "fabric_id": "F-B",
+          "revision": 1,
+          "total": 25,
+          "outcome": "duplicate",
+          "delta": 0,
+          "balance_after": 25,
+          "reason": null
+        },
+        {
+          "fabric_id": "F-C",
+          "revision": 1,
+          "total": 6,
+          "outcome": "duplicate",
+          "delta": 0,
+          "balance_after": 6,
+          "reason": null
+        }
+      ],
+      "ledger_entry_count": 3,
+      "delivery_count": 3,
+      "balances": {
+        "F-A": 9,
+        "F-B": 25,
+        "F-C": 6
+      }
+    },
+    {
+      "step": "3-revise-fb-layer-to-v2",
+      "input_file": "batch_v2.json",
+      "batch_id": "REV-BATCH-V2",
+      "input_sha256": "e26d3302baa0d35b1ff88effa32301c4108f55165a3182f69fae3dac5cd617eb",
+      "output_sha256": "6278e324adeddfecbe5d9f5283c9dcce7d08b914cc4b47e4be9fba3100d78cdc",
+      "grand_total": 45,
+      "postings": [
+        {
+          "fabric_id": "F-A",
+          "revision": 1,
+          "total": 9,
+          "outcome": "duplicate",
+          "delta": 0,
+          "balance_after": 9,
+          "reason": null
+        },
+        {
+          "fabric_id": "F-B",
+          "revision": 2,
+          "total": 30,
+          "outcome": "adjusted",
+          "delta": 5,
+          "balance_after": 30,
+          "reason": null
+        },
+        {
+          "fabric_id": "F-C",
+          "revision": 1,
+          "total": 6,
+          "outcome": "duplicate",
+          "delta": 0,
+          "balance_after": 6,
+          "reason": null
+        }
+      ],
+      "ledger_entry_count": 4,
+      "delivery_count": 4,
+      "balances": {
+        "F-A": 9,
+        "F-B": 30,
+        "F-C": 6
+      }
+    },
+    {
+      "step": "4-deliver-older-rev0-stale",
+      "input_file": "batch_v0_stale.json",
+      "batch_id": "REV-BATCH-V0-STALE",
+      "input_sha256": "0a92ec77dc2b0cb0b9b0f7b4d02cc1b1df6fac51a9b0e3d3ff6eddaf76b0055b",
+      "output_sha256": "27954e8ab6503dc9c72d77b1950199a37022833c8ba3c35d6394271216b39cb5",
+      "grand_total": 40,
+      "postings": [
+        {
+          "fabric_id": "F-A",
+          "revision": 1,
+          "total": 9,
+          "outcome": "duplicate",
+          "delta": 0,
+          "balance_after": 9,
+          "reason": null
+        },
+        {
+          "fabric_id": "F-B",
+          "revision": 0,
+          "total": 25,
+          "outcome": "stale",
+          "delta": 0,
+          "balance_after": 30,
+          "reason": "当前已结算 revision=2，较早 revision=0 不能逆写"
+        },
+        {
+          "fabric_id": "F-C",
+          "revision": 1,
+          "total": 6,
+          "outcome": "duplicate",
+          "delta": 0,
+          "balance_after": 6,
+          "reason": null
+        }
+      ],
+      "ledger_entry_count": 4,
+      "delivery_count": 5,
+      "balances": {
+        "F-A": 9,
+        "F-B": 30,
+        "F-C": 6
+      }
+    },
+    {
+      "step": "5-redeliver-v1-after-v2-idempotent",
+      "input_file": "batch_v1.json",
+      "batch_id": "REV-BATCH-V1",
+      "input_sha256": "fd09394ec67881729e327971014cf4717e08c174fbc24b285ee1f6bf06500ba6",
+      "output_sha256": "e7c67fe87679d787a883d363b5964eba5d5341c4aee7a984e0de5bc652057d67",
+      "grand_total": 40,
+      "postings": [
+        {
+          "fabric_id": "F-A",
+          "revision": 1,
+          "total": 9,
+          "outcome": "duplicate",
+          "delta": 0,
+          "balance_after": 9,
+          "reason": null
+        },
+        {
+          "fabric_id": "F-B",
+          "revision": 1,
+          "total": 25,
+          "outcome": "duplicate",
+          "delta": 0,
+          "balance_after": 30,
+          "reason": null
+        },
+        {
+          "fabric_id": "F-C",
+          "revision": 1,
+          "total": 6,
+          "outcome": "duplicate",
+          "delta": 0,
+          "balance_after": 6,
+          "reason": null
+        }
+      ],
+      "ledger_entry_count": 4,
+      "delivery_count": 5,
+      "balances": {
+        "F-A": 9,
+        "F-B": 30,
+        "F-C": 6
+      }
+    },
+    {
+      "step": "6-same-revision-different-content-conflict",
+      "input_file": "batch_conflict_rev2.json",
+      "batch_id": "REV-BATCH-CONFLICT",
+      "input_sha256": "639c8a8d976cbf5638018803ed173c876318c46d7770b09373f6abfdf0b35520",
+      "output_sha256": "b29b7ee26d6b4550e1ee717e32eed282e8229893fdc3ae3c7a1ceab31faea8c9",
+      "grand_total": 46,
+      "postings": [
+        {
+          "fabric_id": "F-A",
+          "revision": 1,
+          "total": 9,
+          "outcome": "duplicate",
+          "delta": 0,
+          "balance_after": 9,
+          "reason": null
+        },
+        {
+          "fabric_id": "F-B",
+          "revision": 2,
+          "total": 31,
+          "outcome": "conflict",
+          "delta": 0,
+          "balance_after": 30,
+          "reason": "revision 2 已以不同内容指纹结算/送达，拒绝覆盖"
+        },
+        {
+          "fabric_id": "F-C",
+          "revision": 1,
+          "total": 6,
+          "outcome": "duplicate",
+          "delta": 0,
+          "balance_after": 6,
+          "reason": null
+        }
+      ],
+      "ledger_entry_count": 4,
+      "delivery_count": 5,
+      "balances": {
+        "F-A": 9,
+        "F-B": 30,
+        "F-C": 6
+      }
+    }
+  ],
+  "all_checks_passed": true
+}

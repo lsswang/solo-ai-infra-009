@@ -1,0 +1,80 @@
+{
+  "schema": "cloth-batch/1",
+  "batch_id": "REV-BATCH-CONFLICT",
+  "note": "同 revision=2 但内容与已结算 v2 不同",
+  "fabrics": [
+    {
+      "fabric_id": "F-A",
+      "revision": 1,
+      "layers": [
+        {
+          "layer_id": "L0",
+          "segments": [
+            {
+              "y": 0,
+              "x0": 0,
+              "x1": 7
+            }
+          ]
+        },
+        {
+          "layer_id": "L1",
+          "segments": [
+            {
+              "y": 0,
+              "x0": 3,
+              "x1": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fabric_id": "F-B",
+      "revision": 2,
+      "layers": [
+        {
+          "layer_id": "L0",
+          "segments": [
+            {
+              "y": 0,
+              "x0": 0,
+              "x1": 20
+            },
+            {
+              "y": 0,
+              "x0": 20,
+              "x1": 31
+            }
+          ]
+        },
+        {
+          "layer_id": "L1",
+          "segments": [
+            {
+              "y": 0,
+              "x0": 5,
+              "x1": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fabric_id": "F-C",
+      "revision": 1,
+      "layers": [
+        {
+          "layer_id": "L0",
+          "segments": [
+            [
+              0,
+              -4,
+              2
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+out/smoke/
+out/*.db-wal
+out/*.db-shm
+out/revision/ledger.db
+out/revision/ledger.db-wal
+out/revision/ledger.db-shm

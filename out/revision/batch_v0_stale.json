@@ -1,0 +1,80 @@
+{
+  "schema": "cloth-batch/1",
+  "batch_id": "REV-BATCH-V0-STALE",
+  "note": "较早 revision=0 的补送，必须被版本单调防护拒绝",
+  "fabrics": [
+    {
+      "fabric_id": "F-A",
+      "revision": 1,
+      "layers": [
+        {
+          "layer_id": "L0",
+          "segments": [
+            {
+              "y": 0,
+              "x0": 0,
+              "x1": 7
+            }
+          ]
+        },
+        {
+          "layer_id": "L1",
+          "segments": [
+            {
+              "y": 0,
+              "x0": 3,
+              "x1": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fabric_id": "F-B",
+      "revision": 0,
+      "layers": [
+        {
+          "layer_id": "L0",
+          "segments": [
+            {
+              "y": 0,
+              "x0": 0,
+              "x1": 10
+            },
+            {
+              "y": 0,
+              "x0": 20,
+              "x1": 30
+            }
+          ]
+        },
+        {
+          "layer_id": "L1",
+          "segments": [
+            {
+              "y": 0,
+              "x0": 5,
+              "x1": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fabric_id": "F-C",
+      "revision": 1,
+      "layers": [
+        {
+          "layer_id": "L0",
+          "segments": [
+            [
+              0,
+              -4,
+              2
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

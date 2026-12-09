@@ -1,0 +1,262 @@
+{
+  "title": "织物印花耗材批处理基准报告（同一批次输入/输出对齐）",
+  "generated_at": "2026-12-09T16:48:41+0000",
+  "environment": {
+    "python": "3.11.2",
+    "executable": "/opt/solo-ai-infra/bin/python3",
+    "platform": "Linux-6.8.0-100-generic-aarch64-with-glibc2.36",
+    "machine": "aarch64",
+    "processor": "",
+    "cpu_count_logical": 8,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "single_threaded": true,
+    "native_lib": "/workspace/native/libcov.so",
+    "compiler": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0",
+    "numpy_available": true
+  },
+  "batch": {
+    "batch_id": "HOT-12288x4x16",
+    "fabrics": 12288,
+    "layers_per_fabric": 4,
+    "segments_per_layer": 16,
+    "segments_total": 786432,
+    "input_artifact": "out/hot_batch.bin",
+    "input_bytes": 25571446,
+    "input_sha256": "fbd7e1242e2907ddba9af0fd4e7828e98070681c1a9083c2c33ac66236a70043",
+    "seed": 20261209
+  },
+  "correctness": {
+    "oracle_engine": "pure-python per-scanline scalar",
+    "oracle_output_sha256": "5bb2f4fd6ddb8a99efbea952028e5e6adb46955855c8c7730b1fffb5d8024cec",
+    "scalar_runs_all_match": true,
+    "native_contiguous_output_sha256": "5bb2f4fd6ddb8a99efbea952028e5e6adb46955855c8c7730b1fffb5d8024cec",
+    "native_contiguous_all_runs_match": true,
+    "native_strided_output_sha256": "5bb2f4fd6ddb8a99efbea952028e5e6adb46955855c8c7730b1fffb5d8024cec",
+    "native_strided_all_runs_match": true,
+    "native_negative_stride_ok": true,
+    "native_negative_output_sha256": "5bb2f4fd6ddb8a99efbea952028e5e6adb46955855c8c7730b1fffb5d8024cec",
+    "e2e_replay_all_match": true,
+    "all_engines_exact_equal": true
+  },
+  "timing_ms": {
+    "warmup_scalar_first_run_ms": 580.6781,
+    "warmup_native": {
+      "contiguous": 39.1318,
+      "strided": 48.2493
+    },
+    "scalar_python": {
+      "runs_ms": [
+        579.4743,
+        693.994,
+        542.6244,
+        584.8991,
+        627.098,
+        628.5907,
+        636.5975
+      ],
+      "median_ms": 627.098,
+      "mean_ms": 613.3254,
+      "min_ms": 542.6244,
+      "max_ms": 693.994,
+      "last_ms": 636.5975
+    },
+    "native_contiguous": {
+      "runs_ms": [
+        37.1123,
+        37.2294,
+        36.6689,
+        35.9835,
+        36.739,
+        36.2745,
+        36.2803
+      ],
+      "median_ms": 36.6689,
+      "mean_ms": 36.6125,
+      "min_ms": 35.9835,
+      "max_ms": 37.2294,
+      "last_ms": 36.2803,
+      "phase_avg": {
+        "prepare_ms": 0.0256,
+        "call_ms": 33.699,
+        "restore_ms": 2.8879
+      }
+    },
+    "native_strided": {
+      "runs_ms": [
+        49.2722,
+        54.6778,
+        43.0494,
+        54.1842,
+        42.586,
+        54.4874,
+        42.3441
+      ],
+      "median_ms": 49.2722,
+      "mean_ms": 48.6573,
+      "min_ms": 42.3441,
+      "max_ms": 54.6778,
+      "last_ms": 42.3441,
+      "phase_avg": {
+        "prepare_ms": 8.0509,
+        "call_ms": 36.9934,
+        "restore_ms": 3.613
+      }
+    },
+    "e2e_binary_replay": {
+      "runs_ms": [
+        65.9236,
+        52.96,
+        52.0804,
+        62.0778,
+        50.2872,
+        63.5129,
+        49.2582
+      ],
+      "median_ms": 52.96,
+      "mean_ms": 56.5857,
+      "min_ms": 49.2582,
+      "max_ms": 65.9236,
+      "last_ms": 49.2582
+    },
+    "runs_per_group": 7
+  },
+  "speedup": {
+    "scalar_median_ms": 627.098,
+    "contiguous_median_ms": 36.6689,
+    "strided_median_ms": 49.2722,
+    "contiguous_speedup_median_ratio": 17.102,
+    "strided_speedup_median_ratio": 12.727,
+    "threshold": 6.0,
+    "both_groups_pass": true
+  },
+  "tail_latency_ms": {
+    "scalar_last": 636.5975,
+    "native_contiguous_last": 36.2803,
+    "native_strided_last": 42.3441,
+    "native_contiguous_max": 37.2294,
+    "native_strided_max": 54.6778,
+    "e2e_replay_last": 49.2582,
+    "e2e_replay_max": 65.9236
+  },
+  "memory": {
+    "segments_total": 786432,
+    "native_kernel_alloc_bytes": 25165824,
+    "native_kernel_alloc_mib": 24.0,
+    "rss_before_native_kib": 51304,
+    "rss_after_native_kib": 53664,
+    "vm_hwm_before_kib": 51304,
+    "vm_hwm_kib": 88268,
+    "native_extra_peak_measured_mib": 36.1,
+    "ru_maxrss_kib_getrusage": 315048,
+    "native_call_ms": 42.4759,
+    "fabric_total_0": 27475,
+    "child_rusage_maxrss_kib": 315048,
+    "memory_limit_mib": 64.0,
+    "native_extra_peak_pass": true
+  },
+  "revision_delta": {
+    "report": "out/revision/revision_report.json",
+    "expected": {
+      "F_B_v1_total": 25,
+      "F_B_v2_total": 30,
+      "revision_delta_points": 5,
+      "F_B_final_balance": 30,
+      "F_B_final_revision": 2
+    },
+    "observed": {
+      "F_B_v1_total": 25,
+      "F_B_v2_total": 30,
+      "revision_delta_points": 5,
+      "F_B_adjust_posting": {
+        "fabric_id": "F-B",
+        "revision": 2,
+        "total": 30,
+        "outcome": "adjusted",
+        "delta": 5,
+        "balance_after": 30,
+        "reason": null
+      },
+      "F_B_stale_v0_posting": {
+        "fabric_id": "F-B",
+        "revision": 0,
+        "total": 25,
+        "outcome": "stale",
+        "delta": 0,
+        "balance_after": 30,
+        "reason": "当前已结算 revision=2，较早 revision=0 不能逆写"
+      },
+      "F_B_v1_redelivery_after_v2_posting": {
+        "fabric_id": "F-B",
+        "revision": 1,
+        "total": 25,
+        "outcome": "duplicate",
+        "delta": 0,
+        "balance_after": 30,
+        "reason": null
+      },
+      "F_B_conflict_posting": {
+        "fabric_id": "F-B",
+        "revision": 2,
+        "total": 31,
+        "outcome": "conflict",
+        "delta": 0,
+        "balance_after": 30,
+        "reason": "revision 2 已以不同内容指纹结算/送达，拒绝覆盖"
+      },
+      "F_B_final_balance": 30,
+      "F_B_final_revision": 2,
+      "F_B_ledger_entries": [
+        {
+          "id": 2,
+          "receipt_id": "R-REV-BATCH-V1-20261209164841-95342b42",
+          "batch_id": "REV-BATCH-V1",
+          "fabric_id": "F-B",
+          "revision": 1,
+          "kind": "settle",
+          "delta_points": 25,
+          "balance_points": 25,
+          "content_sha256": "fbecd1943063cced8552247921af19cb4fcd749f75c553fb1cfd481502fa2131",
+          "created_at": "2026-12-09T16:48:41.208311Z"
+        },
+        {
+          "id": 4,
+          "receipt_id": "R-REV-BATCH-V2-20261209164841-fae1affa",
+          "batch_id": "REV-BATCH-V2",
+          "fabric_id": "F-B",
+          "revision": 2,
+          "kind": "adjust",
+          "delta_points": 5,
+          "balance_points": 30,
+          "content_sha256": "43df519e3508032aed333a8df0dc0ad0a2ff27a50ee50888efd737360c7f9ed6",
+          "created_at": "2026-12-09T16:48:41.211004Z"
+        }
+      ]
+    },
+    "checks": {
+      "delta_matches_25_to_30": true,
+      "replay_v1_no_new_entries": true,
+      "only_FB_adjusted_in_v2": true,
+      "older_rev0_stale_rejected": true,
+      "v1_redelivery_after_v2_is_duplicate_no_rewrite": true,
+      "conflict_rev2_rejected": true,
+      "balance_not_rewritten": true
+    },
+    "all_checks_passed": true
+  },
+  "criteria": {
+    "speedup_ge_6_both_views": true,
+    "native_extra_peak_rss_le_64mib": true,
+    "correctness_exact": true,
+    "revision_delta_recorded": true
+  },
+  "overall_pass": true
+}
